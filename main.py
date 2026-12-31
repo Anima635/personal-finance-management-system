@@ -12,7 +12,8 @@ while True:
     print("5. Set budget")
     print("6. Remaining budget")
     print("7. Delete Expenses")
-    print("8. Exit")
+    print("8. Update Expense")
+    print("99. Exit")
     print("===============================================")
 
     choice = input("Select your Option from Home Screen: ")
@@ -33,6 +34,8 @@ while True:
         case "7":
             system.delete_expenses()
         case "8":
+            system.update_expense()
+        case "99":
             print("System closed")
             break
         case _:   #default case

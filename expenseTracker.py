@@ -67,6 +67,22 @@ class ExpenseTracker(Expense):
                 return
         print("Expense not found")
 
+    #	Update Expense
+    def update_expense(self):
+        eid = int(input("Enter expense id that you want to update: "))
+
+        for expense in self.expenses:
+            if expense.eid == eid:
+                expense.tittle = str(input("Enter tittle: "))
+                expense.category = str(input("Enter category: "))
+                expense.amount = str(input("Enter amount: "))
+                expense.date = str(input("Enter Date: "))
+                print("Expense Updated Succesfully")
+                return
+        print("Expense not found")
+
+
+
 
 
 
