@@ -7,6 +7,9 @@ class Expense:
         self.date = date
 
     def display(self):
-        print(f"\n{self.eid}\t{self.tittle}\t{self.category}\t{self.amount}\t{self.date}")
+        print("\nID\tTittle\tCategory\tAmount\tDate")
+        print("==================================================================")
+        for expense in self.expenses:
+            print(f"\n{expense.eid}\t{expense.tittle}\t{expense.category}\t{expense.amount}\t{expense.date}")
 
 

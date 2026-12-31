@@ -4,8 +4,9 @@ class ExpenseTracker(Expense):
     def __init__(self):
         self.expenses = []
         self.budget = 0
+        self.remainning = 0
 
-    # add expensed
+    # add expenses
     def add_expenses(self):
         eid = int(input("Enter expense ID: "))
         tittle = str(input("Enter tittle: "))
@@ -23,31 +24,27 @@ class ExpenseTracker(Expense):
         if not self.expenses:
             print("\nNo expense record found\n")
         else:
-            print("\nID\ttittle\tcategory\tamount\tdate")
-            for expense in self.expenses:
-                expense.display()
+            self.display()
 
     #search by category
     def search_category(self):
         category = input("Enter category: ")
 
         found = False
-        print("\nID\ttittle\tcategory\tamount\tdate")
-        print("======================================")
 
         for expense in self.expenses:
             if expense.category.lower() == category.lower():
-                expense.display()
+                print(f"\nID: {expense.eid}\t Tittle: {expense.tittle}\t Category: {expense.category}\t Amount: {expense.amount}\t Date{expense.date}")
                 found = True
 
 
         if not found:
-            print("No expenses found")
+            print("\nNo expenses found")
 
     #calculate total expenses
     def total_expense(self):
         total = sum(expense.amount for expense in self.expenses)
-        print(f"Total expense is: {total}")
+        print(f"\nTotal expense is: {total}")
 
     #set budget
     def set_budget(self):
@@ -56,9 +53,8 @@ class ExpenseTracker(Expense):
 
     def remainning_budget(self):
         total = sum(expense.amount for expense in self.expenses)
-        remaining = self.budget - total
-
-        print(f"Remaing budget: {remaining} BDT")
+        remainning = self.budget - total
+        print(f"Remaing budget: {remainning} BDT")
 
     #delete expenses
     def delete_expenses(self):
@@ -66,8 +62,8 @@ class ExpenseTracker(Expense):
 
         for expense in self.expenses:
             if expense.eid == id:
-                self.expenses.remove()
-                print(f"{self.expenses} removed successfully")
+                self.expenses.remove(expense)
+                print(f"\n{expense.tittle} removed successfully")
                 return
         print("Expense not found")
 

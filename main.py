@@ -4,7 +4,7 @@ from expenseTracker import ExpenseTracker
 system = ExpenseTracker()
 
 while True:
-    print("\n ======== Expense Tracker ======== ")
+    print("\n ============= Expense Tracker ============= ")
     print("1. Add Expenses")
     print("2. View Expenses")
     print("3. Search by category")
@@ -13,26 +13,29 @@ while True:
     print("6. Remaining budget")
     print("7. Delete Expenses")
     print("8. Exit")
+    print("===============================================")
 
-    choice = int(input("Enter your choice: "))
+    choice = input("Select your Option from Home Screen: ")
 
-    if choice == 1:
-        system.add_expenses()
-    elif choice == 2:
-        system.view_expenses()
-    elif choice == 3:
-        system.search_category()
-    elif choice == 4:
-        system.total_expense()
-    elif choice == 5:
-        system.set_budget()
-    elif choice == 6:
-        system.remainning_budget()
-    elif choice == 7:
-        system.delete_expenses()
-    elif choice == 8:
-        print("System closed")
-        break
-    else:
-        print("Invalid choice") 
+    match choice:
+        case "1" :
+            system.add_expenses()
+        case "2":
+            system.view_expenses()
+        case "3":
+            system.search_category()
+        case "4":
+            system.total_expense()
+        case "5":
+            system.set_budget()
+        case "6":
+            system.remainning_budget()
+        case "7":
+            system.delete_expenses()
+        case "8":
+            print("System closed")
+            break
+        case _:   #default case
+            print("Invalid choice. Try again")
+
 
