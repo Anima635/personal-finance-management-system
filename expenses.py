@@ -6,10 +6,11 @@ class Expense:
         self.amount = float(amount)
         self.date = str(date)
 
-    def display(self):
-        print("\nID\tTittle\tCategory\tAmount\tDate")
-        print("==================================================================")
-        for expense in self.expenses:
-            print(f"\n{expense.eid}\t{expense.tittle}\t{expense.category}\t{expense.amount}\t{expense.date}")
+    def to_row(self):
+        return [self.eid, self.tittle, self.category, self.amount, self.date]
 
-
+    @classmethod
+    def from_row(cls, row):
+        return cls(row[0], row[1], row[2], row[3], row[4])
+    
+    

@@ -1,10 +1,22 @@
 from expenses import Expense
+from file_handler import FileHandler
 
-class ExpenseTracker(Expense):
-    def __init__(self):
-        self.expenses = []
+class ExpenseTracker:
+    def __init__(self, fn = "expense_recorder.csv"):
+        self.file_handler = FileHandler(fn)
+        self.expenses = self.file_handler.load_expenses()
         self.budget = 0
-        self.remainning = 0
+
+    # print table
+    def _print_table(self, expenses):
+        print("\nID\tTitle\t\tCategory\tAmount\t\tDate")
+        print("=" * 70)
+
+        for expense in expenses:
+            print(
+                f"{expense.eid}\t{expense.tittle:<15}\t{expense.category:<12}\t"
+                f"{expense.amount:.2f}\t\t{expense.date}"
+            )
 
     # add expenses
     def add_expenses(self):
@@ -25,6 +37,7 @@ class ExpenseTracker(Expense):
 
         expense = Expense(eid, tittle, category, amount, date)
         self.expenses.append(expense)
+        self.file_handler.save_expense(expense)
 
         print("Expense Added Succesfully")
 
@@ -33,7 +46,7 @@ class ExpenseTracker(Expense):
         if not self.expenses:
             print("\nNo expense record found\n")
         else:
-            self.display()
+            self._print_table(self.expenses)
 
     #search by category
     def search_category(self):
@@ -78,6 +91,7 @@ class ExpenseTracker(Expense):
         for expense in self.expenses:
             if expense.eid == id:
                 self.expenses.remove(expense)
+                self.file_handler.save_all(self.expenses)
                 print(f"\n{expense.tittle} removed successfully")
                 return
         print("Expense not found")
@@ -100,7 +114,8 @@ class ExpenseTracker(Expense):
                 except ValueError:
                     print("Invalid amount. Update cancelled.")
                     return
-                
+
+                self.file_handler.save_all(self.expenses)
                 print("Expense Updated Succesfully")
                 return
             
