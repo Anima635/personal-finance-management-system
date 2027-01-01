@@ -8,11 +8,20 @@ class ExpenseTracker(Expense):
 
     # add expenses
     def add_expenses(self):
-        eid = int(input("Enter expense ID: "))
-        tittle = str(input("Enter tittle: "))
-        category = str(input("Enter category: "))
-        amount = float(input("Enter amount: "))
-        date = str(input("Enter date: "))
+        try:
+            eid = int(input("Enter expense ID: "))
+            for expense in self.expenses:
+                if expense.eid == eid:
+                    print("This ID already exists. Use a unique ID")
+                    return
+            
+            tittle = input("Enter tittle: ").strip()
+            category = input("Enter category: ").strip()
+            amount = float(input("Enter amount: "))
+            date = input("Enter date: ").strip()
+        except ValueError:
+            print("Invalid input. ID must be an integer and amount must be a number.")
+            return
 
         expense = Expense(eid, tittle, category, amount, date)
         self.expenses.append(expense)
@@ -28,7 +37,7 @@ class ExpenseTracker(Expense):
 
     #search by category
     def search_category(self):
-        category = input("Enter category: ")
+        category = input("Enter category: ").strip()
 
         found = False
 
@@ -37,29 +46,35 @@ class ExpenseTracker(Expense):
                 print(f"\nID: {expense.eid}\t Tittle: {expense.tittle}\t Category: {expense.category}\t Amount: {expense.amount}\t Date{expense.date}")
                 found = True
 
-
         if not found:
             print("\nNo expenses found")
 
     #calculate total expenses
     def total_expense(self):
         total = sum(expense.amount for expense in self.expenses)
-        print(f"\nTotal expense is: {total}")
+        print(f"\nTotal expense is: {total:.2f} BDT")
 
     #set budget
     def set_budget(self):
-        self.budget = float(input("Enter your budget: "))
-        print("Budget set successfully")
+        try:
+            self.budget = float(input("Enter your budget: "))
+            print("Budget set successfully")
+        except ValueError:
+            print("Invalid budget amount.")        
 
     def remainning_budget(self):
         total = sum(expense.amount for expense in self.expenses)
         remainning = self.budget - total
-        print(f"Remaing budget: {remainning} BDT")
+        print(f"Remaining budget: {remainning:.2f} BDT")
 
     #delete expenses
     def delete_expenses(self):
-        id = int(input("Enter expense id: "))
-
+        try:
+            id = int(input("Enter expense id: "))
+        except:
+            print("Invalid ID.")
+            return
+        
         for expense in self.expenses:
             if expense.eid == id:
                 self.expenses.remove(expense)
@@ -69,16 +84,26 @@ class ExpenseTracker(Expense):
 
     #	Update Expense
     def update_expense(self):
-        eid = int(input("Enter expense id that you want to update: "))
+        try:
+            eid = int(input("Enter expense id that you want to update: "))
+        except ValueError:
+            print("Invalid ID.")
+            return
 
         for expense in self.expenses:
             if expense.eid == eid:
-                expense.tittle = str(input("Enter tittle: "))
-                expense.category = str(input("Enter category: "))
-                expense.amount = str(input("Enter amount: "))
-                expense.date = str(input("Enter Date: "))
+                try:
+                    expense.tittle = input("Enter tittle: ").strip()
+                    expense.category = input("Enter category: ").strip()
+                    expense.amount = float(input("Enter amount: "))
+                    expense.date = input("Enter Date: ").strip()
+                except ValueError:
+                    print("Invalid amount. Update cancelled.")
+                    return
+                
                 print("Expense Updated Succesfully")
                 return
+            
         print("Expense not found")
 
 

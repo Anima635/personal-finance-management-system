@@ -1,10 +1,10 @@
 class Expense:
     def __init__(self, eid, tittle, category, amount, date):
-        self.eid = eid
-        self.tittle = tittle
-        self.category = category
-        self.amount = amount
-        self.date = date
+        self.eid = int(eid)
+        self.tittle = str(tittle)
+        self.category = str(category)
+        self.amount = float(amount)
+        self.date = str(date)
 
     def display(self):
         print("\nID\tTittle\tCategory\tAmount\tDate")

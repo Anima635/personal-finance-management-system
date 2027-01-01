@@ -1,4 +1,3 @@
-from expenses import Expense
 from expenseTracker import ExpenseTracker
 
 system = ExpenseTracker()
@@ -16,7 +15,7 @@ while True:
     print("99. Exit")
     print("===============================================")
 
-    choice = input("Select your Option from Home Screen: ")
+    choice = input("Select your Option from Home Screen: ").strip()
 
     match choice:
         case "1" :
